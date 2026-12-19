@@ -1,0 +1,302 @@
+{
+  "name": "us-executions",
+  "title": "US Executions Since 1977",
+  "description": "US executions nearly doubled in 2025, to 47 from 25, the most since 2009, and reached 42 in 2026 by 10 December, driven by Florida: 22 executions in 2026, against no more than 8 a year before 2025. Every execution in the United States since the death penalty resumed in 1977, about 1,700, with state, date, method and the person's age, race and sex, plus counts by year, method and state, from the Death Penalty Information Center. Updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "US executions by year",
+    "death penalty executions",
+    "executions by state",
+    "Florida executions 2026",
+    "execution methods",
+    "nitrogen gas execution",
+    "firing squad",
+    "Death Penalty Information Center",
+    "Texas executions",
+    "capital punishment United States"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Chosen by DataHub: DPIC publishes the execution database as an open CSV with no stated licence (\"©2026 Death Penalty Information Center\" only). Executions are public records; DataHub applies CC BY 4.0 to this compilation. Credit: Death Penalty Information Center, Execution Database.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Death Penalty Information Center, Execution Database (CSV export)",
+      "path": "https://deathpenaltyinfo.org/query/executions.csv"
+    },
+    {
+      "title": "Death Penalty Information Center, Execution Database",
+      "path": "https://deathpenaltyinfo.org/executions/execution-database"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 120,
+    "gate": {
+      "resources": {
+        "executions": {
+          "key": "sequence",
+          "dateField": "date",
+          "minRows": 1690,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "executions-by-year",
+      "path": "data/executions-by-year.csv",
+      "title": "US executions by year and method",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "executions",
+            "type": "integer",
+            "description": "Executions in the year."
+          },
+          {
+            "name": "lethal_injection",
+            "type": "integer",
+            "description": "Executions by lethal injection."
+          },
+          {
+            "name": "electrocution",
+            "type": "integer",
+            "description": "Executions by electrocution."
+          },
+          {
+            "name": "gas",
+            "type": "integer",
+            "description": "Executions by gas."
+          },
+          {
+            "name": "firing_squad",
+            "type": "integer",
+            "description": "Executions by firing squad."
+          },
+          {
+            "name": "hanging",
+            "type": "integer",
+            "description": "Executions by hanging."
+          },
+          {
+            "name": "complete_year",
+            "type": "boolean",
+            "description": "False for the current year."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "executions-by-jurisdiction",
+      "path": "data/executions-by-jurisdiction.csv",
+      "title": "US executions by state (and federal and military) since 1977",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "State, or Federal or U.S. Military."
+          },
+          {
+            "name": "executions",
+            "type": "integer",
+            "description": "Executions since 1977."
+          },
+          {
+            "name": "first_year",
+            "type": "year",
+            "description": "Year of the first execution since 1977."
+          },
+          {
+            "name": "last_year",
+            "type": "year",
+            "description": "Year of the latest execution."
+          }
+        ],
+        "primaryKey": [
+          "jurisdiction"
+        ]
+      }
+    },
+    {
+      "name": "executions",
+      "path": "data/executions.csv",
+      "title": "Every US execution since 1977",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "sequence",
+            "type": "integer",
+            "description": "Execution number since 1977, in date order."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of execution."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of execution."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the person executed."
+          },
+          {
+            "name": "race",
+            "type": "string",
+            "description": "Race as DPIC records it."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Sex."
+          },
+          {
+            "name": "age",
+            "type": "integer",
+            "description": "Age at execution."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "State that carried out the execution, or Federal or U.S. Military."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "State abbreviation."
+          },
+          {
+            "name": "jurisdiction_type",
+            "type": "string",
+            "description": "State, Federal or U.S. Military."
+          },
+          {
+            "name": "county_of_incident",
+            "type": "string",
+            "description": "County where the crime took place."
+          },
+          {
+            "name": "region_of_incident",
+            "type": "string",
+            "description": "Census region where the crime took place."
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "Method of execution.",
+            "constraints": {
+              "enum": [
+                "Lethal Injection",
+                "Electrocution",
+                "Gas",
+                "Firing Squad",
+                "Hanging"
+              ]
+            }
+          },
+          {
+            "name": "protocol",
+            "type": "string",
+            "description": "Drug protocol or gas used, where DPIC records it."
+          },
+          {
+            "name": "years_sentence_to_execution",
+            "type": "integer",
+            "description": "Years from death sentence to execution."
+          },
+          {
+            "name": "victims",
+            "type": "integer",
+            "description": "Number of murder victims in the case."
+          },
+          {
+            "name": "any_white_victim",
+            "type": "string",
+            "description": "Yes if any victim was white (a common variable in death penalty research)."
+          },
+          {
+            "name": "foreign_national",
+            "type": "string",
+            "description": "Yes if the person was a foreign national."
+          },
+          {
+            "name": "juvenile_at_offence",
+            "type": "string",
+            "description": "Yes if the person was under 18 at the time of the crime."
+          },
+          {
+            "name": "volunteer",
+            "type": "string",
+            "description": "Yes if the person waived remaining appeals."
+          }
+        ],
+        "primaryKey": [
+          "sequence"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "executions-per-year",
+      "title": "US executions nearly doubled in 2025, to the most since 2009",
+      "description": "Executions in the United States each year, 1977 to date (the current year so far).",
+      "resourceName": "executions-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 40,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "Executions"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "executions",
+            "stroke": "#111827",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}
