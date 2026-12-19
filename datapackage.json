@@ -1,7 +1,7 @@
 {
   "name": "us-executions",
   "title": "US Executions Since 1977",
-  "description": "US executions nearly doubled in 2025, to 47 from 25, the most since 2009, and reached 42 in 2026 by 10 December, driven by Florida: 22 executions in 2026, against no more than 8 a year before 2025. Every execution in the United States since the death penalty resumed in 1977, about 1,700, with state, date, method and the person's age, race and sex, plus counts by year, method and state, from the Death Penalty Information Center. Updated weekly.",
+  "description": "US executions nearly doubled in 2025, to 47 from 25, the most since 2009, and reached 42 in 2026 (to 10 December), driven by Florida: 22 executions in 2026, against no more than 8 a year before 2025. Every execution in the United States since executions resumed in 1977, about 1,700, with state, date, method and the person's age, race and sex, plus counts by year, method and state, from the Death Penalty Information Center. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Chosen by DataHub: DPIC publishes the execution database as an open CSV with no stated licence (\"©2026 Death Penalty Information Center\" only). Executions are public records; DataHub applies CC BY 4.0 to this compilation. Credit: Death Penalty Information Center, Execution Database.",
+      "title": "Chosen by DataHub for its own compilation: DPIC publishes the execution database as an open CSV with no stated licence (\"©2026 Death Penalty Information Center\" only). Executions are public records; DataHub's licence covers its restructured compilation and grants nothing on DPIC's behalf. Credit: Death Penalty Information Center, Execution Database.",
       "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
@@ -200,6 +200,16 @@
             "description": "State, Federal or U.S. Military."
           },
           {
+            "name": "sub_jurisdiction",
+            "type": "string",
+            "description": "County of conviction for state cases, federal district for federal cases, or military branch."
+          },
+          {
+            "name": "state_of_incident",
+            "type": "string",
+            "description": "State where the crime took place."
+          },
+          {
             "name": "county_of_incident",
             "type": "string",
             "description": "County where the crime took place."
@@ -207,7 +217,7 @@
           {
             "name": "region_of_incident",
             "type": "string",
-            "description": "Census region where the crime took place."
+            "description": "Bureau of Justice Statistics region where the crime took place."
           },
           {
             "name": "method",
@@ -229,14 +239,19 @@
             "description": "Drug protocol or gas used, where DPIC records it."
           },
           {
+            "name": "sentence_date",
+            "type": "date",
+            "description": "Date of the death sentence (some are estimated)."
+          },
+          {
             "name": "years_sentence_to_execution",
             "type": "integer",
-            "description": "Years from death sentence to execution."
+            "description": "Years from death sentence to execution (approximate where the sentence date is estimated)."
           },
           {
             "name": "victims",
             "type": "integer",
-            "description": "Number of murder victims in the case."
+            "description": "Number of victims in the case for which the death sentence was carried out."
           },
           {
             "name": "any_white_victim",
@@ -249,6 +264,11 @@
             "description": "Yes if the person was a foreign national."
           },
           {
+            "name": "nationality",
+            "type": "string",
+            "description": "Country of nationality for foreign nationals."
+          },
+          {
             "name": "juvenile_at_offence",
             "type": "string",
             "description": "Yes if the person was under 18 at the time of the crime."
@@ -257,6 +277,16 @@
             "name": "volunteer",
             "type": "string",
             "description": "Yes if the person waived remaining appeals."
+          },
+          {
+            "name": "military_veteran",
+            "type": "string",
+            "description": "Yes if the person was a military veteran."
+          },
+          {
+            "name": "intellectual_disability",
+            "type": "string",
+            "description": "Yes if DPIC records an intellectual disability."
           }
         ],
         "primaryKey": [
@@ -269,7 +299,7 @@
     {
       "name": "executions-per-year",
       "title": "US executions nearly doubled in 2025, to the most since 2009",
-      "description": "Executions in the United States each year, 1977 to date (the current year so far).",
+      "description": "Executions in the United States each year, 1977 to date. The last point is the current year so far, not a full year.",
       "resourceName": "executions-by-year",
       "specType": "plot",
       "spec": {
