@@ -1,7 +1,7 @@
 {
   "name": "us-executions",
   "title": "US Executions Since 1977",
-  "description": "US executions nearly doubled in 2025, to 47 from 25, the most since 2009, and reached 42 in 2026 (to 10 December), driven by Florida: 22 executions in 2026, against no more than 8 a year before 2025. Every execution in the United States since executions resumed in 1977, about 1,700, with state, date, method and the person's age, race and sex, plus counts by year, method and state, from the Death Penalty Information Center. Updated weekly.",
+  "description": "US executions nearly doubled in 2025, to 47 from 25, the most since 2009, and reached 42 in 2026 (to 10 December), driven by Florida: 22 executions in 2026, against no more than 8 a year from 1977 to 2024. Every execution in the United States since executions resumed in 1977, about 1,700, with state, date, method and the person's age, race and sex, plus counts by year, method and state, from the Death Penalty Information Center. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
