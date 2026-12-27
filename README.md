@@ -4,7 +4,7 @@ Are executions in the United States rising again? This dataset lists every execu
 
 - **Executions nearly doubled in 2025.** There were 47, up from 25 in 2024 and the most since 2009, and 42 in 2026 (to 10 December, as DPIC's year-end report also counts). The peak was 98 in 1999; the low since 1990 was 11 in 2021.
 - **Florida drives the rise.** It carried out 19 of the 47 executions in 2025 and 22 of the 42 in 2026, after never more than 8 in any year from 1977 to 2024.
-- **Old methods have returned.** In 2025, five executions used nitrogen gas (four in Alabama, one in Louisiana) and three the firing squad (South Carolina); in 2026 the US military carried out an execution by firing squad, its first execution in decades.
+- **Lethal injection is no longer the only method.** It was used for every execution from 2021 to 2023. In 2024 Alabama began using nitrogen gas, a new method, for three executions. In 2025, five executions used nitrogen (four in Alabama, one in Louisiana) and three the firing squad (South Carolina), last used in 2010; in 2026 the US military carried out an execution by firing squad, its first execution in decades.
 - **Texas dominates the long run.** It accounts for 605 of the 1,696 executions since 1977, more than a third; Florida (147) and Oklahoma (133) come next.
 
 ## Data
